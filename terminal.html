@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Terminal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .navbar {
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .navbar h2 { color: #e94560; }
+    .navbar a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .navbar a:hover { color: #e94560; }
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+    .level-badge {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .badge.basic {
+      background: rgba(255,165,0,0.2);
+      color: orange;
+      border: 1px solid orange;
+    }
+    .badge.enhanced {
+      background: rgba(0,200,100,0.2);
+      color: #00c864;
+      border: 1px solid #00c864;
+    }
+    .terminal {
+      background: #0d0d0d;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .terminal-header {
+      background: #1a1a1a;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #333;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ff5f57; }
+    .dot.yellow { background: #febc2e; }
+    .dot.green { background: #28c840; }
+    .terminal-title {
+      color: #aaa;
+      font-size: 13px;
+      margin-left: 10px;
+    }
+    .terminal-body {
+      padding: 25px;
+      min-height: 350px;
+    }
+    .terminal-output {
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      min-height: 200px;
+    }
+    .line { margin-bottom: 5px; }
+    .line.system { color: #00c864; }
+    .line.info { color: #58a6ff; }
+    .line.result-yes { color: #00c864; font-weight: bold; }
+    .line.result-no { color: #e94560; font-weight: bold; }
+    .line.user { color: #e2e2e2; }
+    .line.error { color: #e94560; }
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 12px 15px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .prompt { color: #00c864; font-family: monospace; font-size: 14px; }
+    .terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: white;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      outline: none;
+    }
+    .run-btn {
+      padding: 8px 20px;
+      background: #e94560;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .run-btn:hover { background: #c73652; }
+    .clear-btn {
+      padding: 8px 15px;
+      background: transparent;
+      color: #aaa;
+      border: 1px solid #333;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s;
+    }
+    .clear-btn:hover { color: white; border-color: #666; }
+
+    /* Enhanced terminal extras */
+    .enhanced-info {
+      display: none;
+      background: rgba(0,200,100,0.05);
+      border: 1px solid rgba(0,200,100,0.2);
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+    }
+    .enhanced-info h4 { color: #00c864; margin-bottom: 8px; font-size: 14px; }
+    .enhanced-info p { color: #aaa; font-size: 13px; line-height: 1.6; }
+
+    .logs-section {
+      margin-top: 25px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 15px;
+      padding: 20px;
+    }
+    .logs-section h3 { color: #aaa; font-size: 14px; margin-bottom: 15px; }
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: rgba(255,255,255,0.03);
+      font-size: 13px;
+    }
+    .log-input { color: #58a6ff; font-family: monospace; }
+    .log-result { color: #aaa; }
+    .log-time { color: #555; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h2>💻 Coding Terminal</h2>
+    <a href="/dashboard.html">← Back to Dashboard</a>
+  </div>
+
+  <div class="container">
+    <div class="level-badge">
+      <span id="levelBadge" class="badge basic">🟡 Basic Terminal</span>
+    </div>
+
+    <!-- Enhanced info (only for intermediate/advanced) -->
+    <div id="enhancedInfo" class="enhanced-info">
+      <h4>⚡ Enhanced Terminal Mode</h4>
+      <p>You have access to the enhanced terminal with detailed analysis,
+      history tracking, and advanced palindrome detection including
+      numbers and special characters.</p>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <span class="terminal-title">palindrome-checker ~ bash</span>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-output" id="output">
+          <div class="line system">Welcome to Palindrome Checker Terminal</div>
+          <div class="line info">Type a string and press RUN to check</div>
+          <div class="line system">─────────────────────────────────────</div>
+        </div>
+        <div class="terminal-input-row">
+          <span class="prompt">$&gt;</span>
+          <input class="terminal-input" type="text" id="terminalInput"
+            placeholder="Enter a string..." onkeypress="handleEnter(event)">
+          <button class="clear-btn" onclick="clearTerminal()">Clear</button>
+          <button class="run-btn" onclick="checkPalindrome()">▶ Run</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="logs-section">
+      <h3>📋 Recent History (Last 10)</h3>
+      <div id="logsList"></div>
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const level = urlParams.get('level') || 'basic';
+
+    // Set level UI
+    window.onload = async function() {
+      const res = await fetch('/auth/check-session');
+      const data = await res.json();
+      if (!data.loggedIn) {
+        window.location.href = '/';
+        return;
+      }
+
+      if (level === 'enhanced') {
+        document.getElementById('levelBadge').textContent = '🟢 Enhanced Terminal';
+        document.getElementById('levelBadge').className = 'badge enhanced';
+        document.getElementById('enhancedInfo').style.display = 'block';
+        addLine('Mode: ENHANCED (Intermediate/Advanced)', 'info');
+      } else {
+        addLine('Mode: BASIC (Beginner)', 'info');
+      }
+
+      loadLogs();
+    }
+
+    function addLine(text, type = 'user') {
+      const output = document.getElementById('output');
+      const line = document.createElement('div');
+      line.className = 'line ' + type;
+      line.textContent = text;
+      output.appendChild(line);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function clearTerminal() {
+      const output = document.getElementById('output');
+      output.innerHTML = `
+        <div class="line system">Terminal cleared.</div>
+        <div class="line system">─────────────────────────────────────</div>
+      `;
+    }
+
+    function handleEnter(event) {
+      if (event.key === 'Enter') checkPalindrome();
+    }
+
+    async function checkPalindrome() {
+      const input = document.getElementById('terminalInput').value.trim();
+      if (!input) {
+        addLine('⚠ Please enter a string!', 'error');
+        return;
+      }
+
+      addLine('$ checking: "' + input + '"', 'user');
+
+      const res = await fetch('/terminal/palindrome', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ inputString: input })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        if (data.isPalindrome) {
+          addLine(data.result, 'result-yes');
+          if (level === 'enhanced') {
+            addLine('→ Reversed: "' + input.toLowerCase().split('').reverse().join('') + '"', 'info');
+            addLine('→ Length: ' + input.length + ' characters', 'info');
+          }
+        } else {
+          addLine(data.result, 'result-no');
+          if (level === 'enhanced') {
+            addLine('→ Reversed: "' + input.toLowerCase().split('').reverse().join('') + '"', 'info');
+          }
+        }
+        addLine('─────────────────────────────────────', 'system');
+        loadLogs();
+      } else {
+        addLine('Error: ' + data.message, 'error');
+      }
+
+      document.getElementById('terminalInput').value = '';
+    }
+
+    async function loadLogs() {
+      const res = await fetch('/terminal/logs');
+      const data = await res.json();
+      if (data.success) {
+        const logsList = document.getElementById('logsList');
+        if (data.logs.length === 0) {
+          logsList.innerHTML = '<p style="color:#555; font-size:13px;">No history yet.</p>';
+          return;
+        }
+        logsList.innerHTML = data.logs.map(log => `
+          <div class="log-item">
+            <span class="log-input">"${log.inputString}"</span>
+            <span class="log-result">${log.outputResult}</span>
+            <span class="log-time">${new Date(log.timestamp).toLocaleTimeString()}</span>
+          </div>
+        `).join('');
+      }
+    }
+  </script>
+</body>
+</html>

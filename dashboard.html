@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Resume Builder</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .navbar h2 { color: #e94560; font-size: 20px; }
+    .navbar span { color: #aaa; font-size: 14px; }
+    .container { text-align: center; padding: 20px; }
+    h1 { color: white; font-size: 36px; margin-bottom: 10px; }
+    .welcome { color: #aaa; font-size: 18px; margin-bottom: 50px; }
+    .welcome span { color: #e94560; font-weight: bold; }
+    .cards {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 35px 30px;
+      width: 200px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #e94560;
+      background: rgba(233,69,96,0.1);
+    }
+    .card .icon { font-size: 44px; margin-bottom: 15px; }
+    .card h3 { color: white; font-size: 16px; margin-bottom: 8px; }
+    .card p { color: #aaa; font-size: 12px; }
+    .logout-btn {
+      margin-top: 50px;
+      padding: 12px 35px;
+      background: transparent;
+      color: #e94560;
+      border: 2px solid #e94560;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .logout-btn:hover { background: #e94560; color: white; }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h2>📄 Resume Builder</h2>
+    <span id="navUser">Welcome!</span>
+  </div>
+
+  <div class="container">
+    <h1>Dashboard</h1>
+    <p class="welcome">Hello, <span id="userName">User</span>! What would you like to do?</p>
+
+    <div class="cards">
+      <a class="card" href="/resume.html">
+        <div class="icon">📝</div>
+        <h3>Create Resume</h3>
+        <p>Build your professional resume</p>
+      </a>
+      <a class="card" href="/view-resume.html">
+        <div class="icon">👁️</div>
+        <h3>View Resume</h3>
+        <p>Preview your resume</p>
+      </a>
+      <a class="card" href="/terminal.html">
+        <div class="icon">💻</div>
+        <h3>Coding Terminal</h3>
+        <p>Check palindrome strings</p>
+      </a>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <script>
+    async function checkSession() {
+      const res = await fetch('/auth/check-session');
+      const data = await res.json();
+      if (!data.loggedIn) {
+        window.location.href = '/';
+      } else {
+        document.getElementById('userName').textContent = data.name;
+        document.getElementById('navUser').textContent = 'Welcome, ' + data.name;
+      }
+    }
+    async function logout() {
+      await fetch('/auth/logout');
+      window.location.href = '/';
+    }
+    checkSession();
+  </script>
+</body>
+</html>

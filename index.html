@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder - Login</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 40px;
+      width: 420px;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+    }
+    h1 {
+      text-align: center;
+      color: #e94560;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+    .tabs {
+      display: flex;
+      margin-bottom: 25px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      color: #aaa;
+      background: transparent;
+      border: none;
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+    .tab.active {
+      background: #e94560;
+      color: white;
+      font-weight: bold;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      color: #ccc;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.3s;
+    }
+    input:focus { border-color: #e94560; }
+    button[type="submit"] {
+      width: 100%;
+      padding: 13px;
+      background: #e94560;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+      margin-top: 5px;
+    }
+    button[type="submit"]:hover { background: #c73652; }
+    .message {
+      text-align: center;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+    .message.success { background: rgba(0,200,100,0.2); color: #00c864; }
+    .message.error { background: rgba(233,69,96,0.2); color: #e94560; }
+    .otp-section {
+      display: none;
+    }
+    .form-section { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📄 Resume Builder</h1>
+    <p class="subtitle">Secure Resume Builder Application</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login')">Login</button>
+      <button class="tab" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginSection" class="form-section">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password">
+      </div>
+      <button type="submit" onclick="login()">Login</button>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="registerSection" class="form-section" style="display:none">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="Enter your full name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="regEmail" placeholder="Enter your email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPassword" placeholder="Min 8 chars, upper, lower, number, special">
+      </div>
+      <button type="submit" onclick="register()">Register</button>
+    </div>
+
+    <!-- OTP SECTION -->
+    <div id="otpSection" class="otp-section">
+      <p style="color:#aaa; text-align:center; margin-bottom:20px; font-size:14px;">
+        🔐 OTP has been sent! Check your <strong style="color:#e94560">server terminal</strong>
+      </p>
+      <div class="form-group">
+        <label>Enter OTP</label>
+        <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6">
+      </div>
+      <button type="submit" onclick="verifyOTP()">Verify OTP</button>
+    </div>
+
+    <div id="message" class="message"></div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('loginSection').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('registerSection').style.display = tab === 'register' ? 'block' : 'none';
+      document.getElementById('otpSection').style.display = 'none';
+      hideMessage();
+    }
+
+    function showMessage(msg, type) {
+      const el = document.getElementById('message');
+      el.textContent = msg;
+      el.className = 'message ' + type;
+      el.style.display = 'block';
+    }
+
+    function hideMessage() {
+      document.getElementById('message').style.display = 'none';
+    }
+
+    async function register() {
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+
+      if (!name || !email || !password) {
+        return showMessage('All fields are required', 'error');
+      }
+
+      const res = await fetch('/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password })
+      });
+      const data = await res.json();
+      showMessage(data.message, data.success ? 'success' : 'error');
+    }
+
+    async function login() {
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      if (!email || !password) {
+        return showMessage('All fields are required', 'error');
+      }
+
+      const res = await fetch('/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('otpSection').style.display = 'block';
+        showMessage(data.message, 'success');
+      } else {
+        showMessage(data.message, 'error');
+      }
+    }
+
+    async function verifyOTP() {
+      const otp = document.getElementById('otpInput').value;
+      if (!otp) return showMessage('Please enter OTP', 'error');
+
+      const res = await fetch('/auth/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ otp })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        showMessage('Welcome ' + data.name + '! Redirecting...', 'success');
+        setTimeout(() => window.location.href = '/dashboard.html', 1500);
+      } else {
+        showMessage(data.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>

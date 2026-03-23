@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .navbar {
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .navbar h2 { color: #e94560; }
+    .navbar a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .navbar a:hover { color: #e94560; }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 40px;
+    }
+    h1 {
+      color: white;
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+    .subtitle {
+      color: #aaa;
+      text-align: center;
+      margin-bottom: 35px;
+      font-size: 14px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    label {
+      display: block;
+      color: #ccc;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.3s;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: #e94560;
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    select option { background: #1a1a2e; color: white; }
+    .photo-preview {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #e94560;
+      display: none;
+      margin: 10px auto 0;
+      display: none;
+    }
+    .photo-container { text-align: center; }
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: #e94560;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+    button[type="submit"]:hover { background: #c73652; }
+    .message {
+      text-align: center;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+    .message.success { background: rgba(0,200,100,0.2); color: #00c864; }
+    .message.error { background: rgba(233,69,96,0.2); color: #e94560; }
+    .section-title {
+      color: #e94560;
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      margin-top: 25px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(233,69,96,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h2>📄 Resume Builder</h2>
+    <a href="/dashboard.html">← Back to Dashboard</a>
+  </div>
+
+  <div class="container">
+    <h1>📝 Build Your Resume</h1>
+    <p class="subtitle">Fill in all details to create your professional resume</p>
+
+    <div class="section-title">Personal Information</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="name" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="email" placeholder="your@email.com">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Phone Number *</label>
+      <input type="text" id="phone" placeholder="10-digit phone number" maxlength="10">
+    </div>
+
+    <div class="form-group">
+      <label>Address *</label>
+      <textarea id="address" placeholder="Your full address"></textarea>
+    </div>
+
+    <div class="section-title">Education & Skills</div>
+    <div class="form-group">
+      <label>Education *</label>
+      <textarea id="education" placeholder="e.g. B.Tech Computer Science, XYZ University, 2024"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Skills *</label>
+      <textarea id="skills" placeholder="e.g. Python, JavaScript, React, Node.js, MySQL"></textarea>
+    </div>
+
+    <div class="section-title">Language & Photo</div>
+    <div class="form-group">
+      <label>Language Proficiency *</label>
+      <select id="languageProficiency">
+        <option value="">-- Select Level --</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+    </div>
+
+    <div class="form-group photo-container">
+      <label>Upload Photograph (JPG/PNG, max 2MB)</label>
+      <input type="file" id="photograph" accept="image/jpeg,image/png"
+        onchange="previewPhoto(event)">
+      <img id="photoPreview" class="photo-preview" src="" alt="Preview">
+    </div>
+
+    <button type="submit" onclick="saveResume()">💾 Save Resume</button>
+    <div id="message" class="message"></div>
+  </div>
+
+  <script>
+    // Check session
+    async function checkSession() {
+      const res = await fetch('/auth/check-session');
+      const data = await res.json();
+      if (!data.loggedIn) window.location.href = '/';
+    }
+
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const preview = document.getElementById('photoPreview');
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function showMessage(msg, type) {
+      const el = document.getElementById('message');
+      el.textContent = msg;
+      el.className = 'message ' + type;
+      el.style.display = 'block';
+    }
+
+    async function saveResume() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const education = document.getElementById('education').value;
+      const skills = document.getElementById('skills').value;
+      const languageProficiency = document.getElementById('languageProficiency').value;
+      const photograph = document.getElementById('photograph').files[0];
+
+      if (!name || !email || !phone || !address || !education || !skills || !languageProficiency) {
+        return showMessage('All fields are required!', 'error');
+      }
+
+      const formData = new FormData();
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('phone', phone);
+      formData.append('address', address);
+      formData.append('education', education);
+      formData.append('skills', skills);
+      formData.append('languageProficiency', languageProficiency);
+      if (photograph) formData.append('photograph', photograph);
+
+      const res = await fetch('/resume/save', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        showMessage(data.message, 'success');
+        // Redirect based on language proficiency
+        setTimeout(() => {
+          if (data.languageProficiency === 'Beginner') {
+            window.location.href = '/terminal.html?level=basic';
+          } else {
+            window.location.href = '/terminal.html?level=enhanced';
+          }
+        }, 1500);
+      } else {
+        showMessage(data.message, 'error');
+      }
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
